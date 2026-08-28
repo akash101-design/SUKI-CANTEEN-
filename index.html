@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff5b35">
+  <title>Smart Canteen Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="particles"></div>
+<div id="toast"></div>
+
+<header>
+  <div class="logo">🍽️ Smart<span>Canteen</span></div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#offers">Offers</a>
+    <a href="#orders">Orders</a>
+  </nav>
+
+  <div class="actions">
+    <button onclick="toggleTheme()" id="themeBtn">🌙</button>
+    <button onclick="showFavorites()">❤️</button>
+
+    <button class="cartButton" onclick="openCart()">
+      🛒 <b id="cartCount">0</b>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="heroText reveal">
+
+    <div class="badge">⚡ SMART CAMPUS FOOD</div>
+
+    <h1>
+      Eat Smart.<br>
+      <span>Order Fast.</span>
+    </h1>
+
+    <p>
+      Your digital campus canteen.
+      Fresh food, quick ordering and zero queue.
+    </p>
+
+    <div class="heroButtons">
+      <button class="primary" onclick="goMenu()">
+        Explore Menu 🚀
+      </button>
+
+      <button class="secondary" onclick="smartCombo()">
+        ✨ Smart Pick
+      </button>
+    </div>
+
+    <div class="miniStats">
+      <div>⭐ <b>4.8</b><small>Rating</small></div>
+      <div>⚡ <b>10m</b><small>Pickup</small></div>
+      <div>🍴 <b>40+</b><small>Items</small></div>
+    </div>
+
+  </div>
+
+  <div class="heroVisual">
+
+    <div class="glow"></div>
+
+    <div class="foodCircle">
+      🍔
+    </div>
+
+    <div class="floating f1">🍕</div>
+    <div class="floating f2">🥤</div>
+    <div class="floating f3">🍟</div>
+    <div class="floating f4">🍰</div>
+
+  </div>
+
+</section>
+
+<!-- OFFER -->
+
+<section class="offer" id="offers">
+
+  <div class="offerIcon">🔥</div>
+
+  <div>
+    <small>TODAY'S SPECIAL</small>
+    <h2>Get 10% OFF on orders above ₹300</h2>
+    <p>Enjoy more food. Save more money.</p>
+  </div>
+
+  <button onclick="goMenu()">ORDER NOW →</button>
+
+</section>
+
+<!-- SMART -->
+
+<section class="smart reveal">
+
+  <div class="aiIcon">🤖</div>
+
+  <div>
+    <small>SMART RECOMMENDATION</small>
+    <h2 id="recommendation">
+      🔥 Try Classic Burger + Cold Coffee
+    </h2>
+    <p id="recommendText">
+      AI-style suggestions based on your choices.
+    </p>
+  </div>
+
+  <button onclick="smartCombo()">
+    Generate Combo ✨
+  </button>
+
+</section>
+
+<!-- MENU -->
+
+<section class="menu" id="menu">
+
+  <div class="heading reveal">
+
+    <div>
+      <small>OUR MENU</small>
+      <h2>What are you craving? 🍴</h2>
+      <p>Fresh favourites made for campus life.</p>
+    </div>
+
+    <input
+      id="search"
+      type="text"
+      placeholder="🔍 Search food..."
+      oninput="searchFood()"
+    >
+
+  </div>
+
+  <div class="categories">
+
+    <button class="active" onclick="filterFood('All',this)">All</button>
+    <button onclick="filterFood('Breakfast',this)">🌅 Breakfast</button>
+    <button onclick="filterFood('Meals',this)">🍛 Meals</button>
+    <button onclick="filterFood('Fast Food',this)">🍔 Fast Food</button>
+    <button onclick="filterFood('Snacks',this)">🍟 Snacks</button>
+    <button onclick="filterFood('Drinks',this)">🥤 Drinks</button>
+    <button onclick="filterFood('Dessert',this)">🍰 Dessert</button>
+
+  </div>
+
+  <div class="foodGrid" id="foodGrid"></div>
+
+</section>
+
+<!-- ORDERS -->
+
+<section class="orders" id="orders">
+
+  <div class="heading">
+    <div>
+      <small>MY ORDERS</small>
+      <h2>Order History 📦</h2>
+    </div>
+  </div>
+
+  <div id="orderHistory"></div>
+
+</section>
+
+<!-- CART OVERLAY -->
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart" id="cart">
+
+  <div class="cartHeader">
+    <div>
+      <small>YOUR BAG</small>
+      <h2>🛒 My Cart</h2>
+    </div>
+
+    <button onclick="closeCart()">✕</button>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div class="discountProgress">
+    <div id="progressText">Add items to unlock 10% OFF 🎉</div>
+    <div class="progressBar">
+      <span id="progressBar"></span>
+    </div>
+  </div>
+
+  <div class="bill">
+
+    <div>
+      <span>Subtotal</span>
+      <b>₹<span id="subtotal">0</span></b>
+    </div>
+
+    <div>
+      <span>Discount</span>
+      <b class="green">−₹<span id="discount">0</span></b>
+    </div>
+
+    <hr>
+
+    <div class="grand">
+      <span>Total</span>
+      <b>₹<span id="total">0</span></b>
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+      Place Order ⚡
+    </button>
+
+  </div>
+
+</aside>
+
+<!-- ORDER MODAL -->
+
+<div class="modal" id="orderModal">
+
+  <div class="orderModal">
+
+    <div class="success">✓</div>
+
+    <div class="confetti">🎉 ✨ 🎊</div>
+
+    <h2>Order Confirmed!</h2>
+
+    <p>Your food is being prepared 👨‍🍳</p>
+
+    <div class="orderID">
+      <small>ORDER ID</small>
+      <strong id="newOrderID">SC000000</strong>
+    </div>
+
+    <div class="timeline">
+
+      <div class="step active">
+        <span>✓</span>
+        <small>Ordered</small>
+      </div>
+
+      <div class="connector"></div>
+
+      <div class="step active">
+        <span>👨‍🍳</span>
+        <small>Preparing</small>
+      </div>
+
+      <div class="connector"></div>
+
+      <div class="step">
+        <span>🍱</span>
+        <small>Ready</small>
+      </div>
+
+    </div>
+
+    <button class="primary" onclick="closeOrder()">
+      Continue Shopping
+    </button>
+
+  </div>
+
+</div>
+
+<footer>
+
+  <h2>🍽️ Smart<span>Canteen</span></h2>
+
+  <p>
+    Smart food ordering system for modern campuses.
+  </p>
+
+  <div class="footerLine">
+    Made with ❤️ using HTML • CSS • JavaScript
+  </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+    </html>
